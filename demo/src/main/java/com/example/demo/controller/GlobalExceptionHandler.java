@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 import org.springframework.context.support.DefaultMessageSourceResolvable;
@@ -9,6 +10,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.example.demo.domain.dto.ErrorDto;
 import com.example.demo.exception.CommentNotFoundException;
@@ -59,6 +61,25 @@ public class GlobalExceptionHandler {
         String errorMessage = String.format("Comment with id %s not found", id);
         ErrorDto errorDto = new ErrorDto(errorMessage);
         return new ResponseEntity<>(errorDto, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorDto> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex) {
+
+        String message;
+
+        if (LocalDate.class.equals(ex.getRequiredType())) {
+            message = ex.getName()
+                + " must be a valid date in yyyy-MM-dd format";
+        } else {
+            message = "Invalid value for parameter: " + ex.getName();
+        }
+
+        return new ResponseEntity<>(
+            new ErrorDto(message),
+            HttpStatus.BAD_REQUEST
+        );
     }
 
 }

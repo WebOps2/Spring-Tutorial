@@ -2,6 +2,7 @@ package com.example.demo.service.impl;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -58,7 +59,7 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
-    public List<Comments> getCommentsByTaskId(UUID taskId) {
-        return commentRepository.findByTaskId(taskId);
+    public List<Comments> getCommentsByTaskId(UUID taskId, Pageable pageable) {
+        return commentRepository.findByTaskId(taskId, pageable);
     }
 }

@@ -3,6 +3,8 @@ package com.example.demo.controller;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -45,8 +47,11 @@ public class CommentController {
     }
 
     @GetMapping("/{taskId}/comments")
-    public ResponseEntity<List<CommentDto>> getCommentsByTaskId(@PathVariable UUID taskId) {
-        List<Comments> comments = commentService.getCommentsByTaskId(taskId);
+    public ResponseEntity<List<CommentDto>> getCommentsByTaskId(@PathVariable UUID taskId,
+                                                                @RequestParam(required = false, defaultValue = "1") int page,
+                                                                @RequestParam(required = false, defaultValue = "5") int size
+    ) {
+        List<Comments> comments = commentService.getCommentsByTaskId(taskId, PageRequest.of(page - 1, size));
         List<CommentDto> commentDtos = comments.stream().map(commentMapper::toDto).toList();
         return new ResponseEntity<>(commentDtos, HttpStatus.OK);
     }

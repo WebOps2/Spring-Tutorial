@@ -15,7 +15,7 @@ public record CreateTaskRequestDto(
     @Size(max = 1000, message = ERROR_MESSAGE_DESCRIPTION_LENGTH)
     @Nullable
     String description, 
-    @Future(message = ERROR_MESSAGE_DUE_DATE_PAST)
+    // @Future(message = ERROR_MESSAGE_DUE_DATE_PAST)
     @Nullable 
     LocalDate dueDate, 
     @NotNull(message = ERROR_MESSAGE_PRIORITY_NULL)

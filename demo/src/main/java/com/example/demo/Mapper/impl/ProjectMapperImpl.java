@@ -27,7 +27,11 @@ public class ProjectMapperImpl implements ProjectMapper {
 
     @Override
     public ProjectDto toDto(Project project) {
-        return new ProjectDto(project.getId(), project.getName(), project.getTasks().stream().map(taskMapper::toDto).toList());
+        return new ProjectDto(project.getId(), 
+        project.getName(), 
+        project.getTasks().stream()
+        .filter(task -> task.getParent() == null)
+        .map(taskMapper::toDto).toList());
     }
 
     @Override

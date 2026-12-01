@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Pageable;
 
 import org.springframework.stereotype.Service;
 
@@ -15,5 +16,5 @@ public interface CommentService {
     Comments updateComment(UUID commentId, UpdateCommentRequest request);
     void deleteComment(UUID commentId);
     Comments getCommentById(UUID commentId);
-    List<Comments> getCommentsByTaskId(UUID taskId);
+    List<Comments> getCommentsByTaskId(UUID taskId, Pageable pageable);
 }

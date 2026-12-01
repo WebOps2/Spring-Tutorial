@@ -66,4 +66,10 @@ public class TaskController {
         taskService.deleteTask(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
+
+    @DeleteMapping("/{taskId}/tags/{tagId}")
+    public ResponseEntity<Void> deleteTagFromTask(@PathVariable UUID taskId, @PathVariable UUID tagId) {
+        taskService.deleteTagFromTask(taskId, tagId);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }
